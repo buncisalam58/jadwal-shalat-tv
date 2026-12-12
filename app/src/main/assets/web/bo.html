@@ -238,6 +238,12 @@ td input{padding:8px}
   <div class="g2" style="margin-top:8px"><button class="sec" data-pick="bgImage">Ganti latar</button><button class="del" data-clear="bgImage">Latar bawaan</button></div>
   <label>Kepekatan kotak: <span id="vOp"></span>%</label><input type="range" data-k="cardOpacity" min="20" max="98">
   <label>Kegelapan latar: <span id="vDim"></span>%</label><input type="range" data-k="bgDim" min="0" max="80">
+  <label>Kalibrasi layar TV (jika tampilan terpotong / tidak pas)</label>
+  <p class="hint" style="margin:0 0 6px">Simpan dulu, lalu tekan tombol garis uji: garis merah harus terlihat utuh di keempat sisi TV.</p>
+  <label>Skala tampilan: <span id="vSc"></span>%</label><input type="range" data-k="screen.scale" min="40" max="120">
+  <div class="g2"><div><label>Geser kanan (+) / kiri (&minus;)</label><input type="number" data-k="screen.x" step="10"></div>
+  <div><label>Geser bawah (+) / atas (&minus;)</label><input type="number" data-k="screen.y" step="10"></div></div>
+  <button class="sec full" id="btnCalib" style="margin-top:10px">&#128208; Tampilkan garis uji di TV (40 detik)</button>
   <label>Teks berjalan di pita bawah (kosongkan jika tidak perlu)</label>
   <textarea data-k="runningText"></textarea>
 </div></details>
@@ -321,7 +327,7 @@ function onField(e) {
   else v = n.value;
   setPath(cfg, k, v); syncRangeLabels(); markDirty();
 }
-function syncRangeLabels() { $('vAdz').textContent = cfg.adzan.volume; $('vMur').textContent = cfg.murottal.volume; $('vOp').textContent = cfg.cardOpacity; $('vDim').textContent = cfg.bgDim; }
+function syncRangeLabels() { $('vAdz').textContent = cfg.adzan.volume; $('vMur').textContent = cfg.murottal.volume; $('vOp').textContent = cfg.cardOpacity; $('vDim').textContent = cfg.bgDim; $('vSc').textContent = cfg.screen.scale; }
 
 function buildDynamic() {
   var g = $('adjGrid'); g.innerHTML = '';
@@ -474,6 +480,7 @@ function searchCity() {
 function cmd(o) { api('/api/command', { json: o }).then(function () { toast('Perintah dikirim ke TV'); }).catch(function (e) { toast(e.message, true); }); }
 $('btnSim').onclick = function () { cmd({ type: 'simulate', prayer: $('simPrayer').value, waitSec: +$('simWait').value || 15, durSec: +$('simDur').value || 15 }); };
 $('btnMur').onclick = function () { cmd({ type: 'murottal', seconds: 20 }); };
+$('btnCalib').onclick = function () { cmd({ type: 'calib' }); };
 $('btnBell').onclick = function () { cmd({ type: 'bell' }); };
 $('btnTv').onclick = function () { window.open('/display.html', '_blank'); };
 
