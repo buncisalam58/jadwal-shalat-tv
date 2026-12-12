@@ -98,6 +98,7 @@
     holidaySec: 6,
     customEvents: [],         // [{name, date:'YYYY-MM-DD'}]
 
+    screen: { scale: 100, x: 0, y: 0 },   // kalibrasi layar TV (skala %, geser px)
     runningText: '',
     launcherHome: false
   };
