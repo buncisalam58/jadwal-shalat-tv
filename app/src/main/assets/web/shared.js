@@ -41,7 +41,7 @@
   var DEFAULTS = {
     ownerName: 'Masjid Daarussalaam Ganjuran',
     ownerAddress: 'Jl. Kinanti 99 Ganjuran Manukan Condongcatur Depok Sleman',
-    tagline: 'AyoCintai Masjid',
+    tagline: '',
     logo: '',
     bgImage: '',
     cardOpacity: 78,
