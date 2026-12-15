@@ -231,6 +231,23 @@ td input{padding:8px}
   <div id="ceList"></div>
 </div></details>
 
+<details><summary>&#128250; Slide Layar Penuh (Hitung Mundur &amp; Live Makkah)</summary><div class="in">
+  <p class="hint" style="margin:0 0 8px">Tampilan utama bergantian dengan slide layar penuh berbingkai hijau-emas. Slide tidak muncul saat adzan, iqomah, dan shalat.</p>
+  <label class="chk"><input type="checkbox" data-k="fullscreen.enabled"><span>Aktifkan slide layar penuh</span></label>
+  <label>Lama tampilan utama sebelum slide (detik)</label><input type="number" data-k="fullscreen.mainSec" min="10" max="900">
+  <label class="chk"><input type="checkbox" data-k="fullscreen.countdown.enabled"><span>Slide hitung mundur adzan + jam analog</span></label>
+  <div class="g2"><div><label>Lama tampil (detik)</label><input type="number" data-k="fullscreen.countdown.sec" min="5" max="600"></div>
+  <div><label>Angka jam analog</label><select data-k="fullscreen.clockDigits"><option value="arab">Arab (&#1633; &#1634; &#1635;)</option><option value="latin">Latin (1 2 3)</option></select></div></div>
+  <label class="chk"><input type="checkbox" data-k="fullscreen.live.enabled"><span>Slide live streaming Masjidil Haram</span></label>
+  <label>Link siaran langsung</label><input type="text" data-k="fullscreen.live.url" placeholder="https://www.youtube.com/watch?v=... atau link .m3u8">
+  <p class="hint" style="margin:4px 0 0">Bisa: link video/live YouTube (watch, youtu.be, /live/), link channel <b>youtube.com/channel/UC...</b>, atau link langsung .m3u8 / .mp4. Link berbentuk <b>@nama</b> tidak bisa. Tidak semua siaran mengizinkan diputar di aplikasi lain.</p>
+  <label>Judul di atas video</label><input type="text" data-k="fullscreen.live.title">
+  <div class="g2"><div><label>Lama tampil (detik)</label><input type="number" data-k="fullscreen.live.sec" min="15" max="3600"></div>
+  <div style="align-self:end"><label class="chk"><input type="checkbox" data-k="fullscreen.live.muted"><span>Tanpa suara</span></label></div></div>
+  <div class="g2" style="margin-top:10px"><button class="sec" id="btnFsCd">&#9654; Tes hitung mundur</button><button class="sec" id="btnFsLive">&#9654; Tes live</button></div>
+  <p class="hint">Simpan dulu, lalu tekan tes. Slide tampil di TV selama 25 detik.</p>
+</div></details>
+
 <details><summary>&#127912; Tampilan &amp; Teks Berjalan</summary><div class="in">
   <label>Gambar latar (foto masjid)</label>
   <img id="bgPrev" class="prevbg" alt="">
@@ -480,6 +497,8 @@ function cmd(o) { api('/api/command', { json: o }).then(function () { toast('Per
 $('btnSim').onclick = function () { cmd({ type: 'simulate', prayer: $('simPrayer').value, waitSec: +$('simWait').value || 15, durSec: +$('simDur').value || 15 }); };
 $('btnMur').onclick = function () { cmd({ type: 'murottal', seconds: 20 }); };
 $('btnCalib').onclick = function () { cmd({ type: 'calib' }); };
+$('btnFsCd').onclick = function () { cmd({ type: 'fs', which: 'countdown', seconds: 25 }); };
+$('btnFsLive').onclick = function () { cmd({ type: 'fs', which: 'live', seconds: 25 }); };
 $('btnBell').onclick = function () { cmd({ type: 'bell' }); };
 $('btnTv').onclick = function () { window.open('/display.html', '_blank'); };
 
