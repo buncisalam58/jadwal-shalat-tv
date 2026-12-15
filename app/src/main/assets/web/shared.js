@@ -100,6 +100,11 @@
 
     screen: { scale: 100, x: 0, y: 0 },   // kalibrasi layar TV (skala %, geser px)
     runningText: '',
+    fullscreen: {              // slide layar penuh bergantian dengan tampilan utama
+      enabled: true, mainSec: 60, clockDigits: 'arab',
+      countdown: { enabled: true, sec: 20 },
+      live: { enabled: false, url: '', title: 'Siaran Langsung Masjidil Haram', sec: 120, muted: true }
+    },
     launcherHome: false
   };
 
